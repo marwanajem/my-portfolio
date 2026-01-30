@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="description"
+      content="Online Car Rental System Quote Generator"
+    />
+    <meta name="keywords" content="Car Rental, Online Quote, Booking" />
+    <meta name="author" content="Marwa Najem J20032645" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Renter - Online Quote System</title>
+    <script src="hdtask.js" defer></script>
+    <link rel="stylesheet" href="hdtask.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Happy Renter - Online Car Rental System</h1>
+    </header>
+
+    <article>
+      <h2>Get Your Quote</h2>
+      <form id="quoteForm" onreset="clearErrors()">
+        <!-- Customer Name -->
+        <label for="name">Customer Name:</label>
+        <input
+          type="text"
+          id="name"
+          required
+          minlength="2"
+          aria-label="Customer Name"
+        />
+        <span id="nameError" class="error"></span><br />
+
+        <!-- Email -->
+        <label for="email">Email:</label>
+        <input type="email" id="email" required aria-label="Email" />
+        <span id="emailError" class="error"></span><br />
+
+        <!-- Rental Days -->
+        <label for="days">Number of Rental Days:</label>
+        <input
+          type="number"
+          id="days"
+          min="2"
+          required
+          aria-label="Rental Days"
+        />
+        <span id="daysError" class="error"></span><br />
+
+        <!-- Car Group -->
+        <fieldset id="carGroupField">
+          <legend>Select Car Group:</legend>
+          <p>
+            <input
+              type="radio"
+              id="groupA"
+              name="carGroup"
+              value="A"
+              aria-label="Group A"
+            />
+            <label for="groupA">Group A (Small, Compact - $50/day)</label>
+          </p>
+          <p>
+            <input
+              type="radio"
+              id="groupB"
+              name="carGroup"
+              value="B"
+              aria-label="Group B"
+            />
+            <label for="groupB">Group B (Hatch/Sedan - $60/day)</label>
+          </p>
+          <p>
+            <input
+              type="radio"
+              id="groupC"
+              name="carGroup"
+              value="C"
+              aria-label="Group C"
+            />
+            <label for="groupC">Group C (Family size - $70/day)</label>
+          </p>
+          <span id="carGroupError" class="error"></span>
+        </fieldset>
+
+        <!-- Remove Excess -->
+        <div>
+          <input type="checkbox" id="excess" aria-label="Remove Excess" />
+          <label for="excess"
+            >Remove Excess ($3/day under 10 days, $2/day for 10+ days)</label
+          ><br />
+        </div>
+
+        <!-- Buttons -->
+        <button type="button" id="getQuote">Get Quote</button>
+        <button type="reset">Reset</button>
+      </form>
+      <p id="quoteOutput"></p>
+    </article>
+    <footer>
+      <p>Produced by Marwa Najem J20032645</p>
+    </footer>
+  </body>
+</html>
